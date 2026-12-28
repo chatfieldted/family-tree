@@ -92,12 +92,16 @@ $('find').addEventListener('click',()=>setTimeout(()=>$('q').select(),0));
 
 /* comments: posted to a Google Form, which files them in Ted's spreadsheet */
 const FORM='https://docs.google.com/forms/d/e/1FAIpQLSc5F8RqE-mo6xADRNdXJkoqnXwM0_-7y_P7detEWDUOIpoXBw/formResponse';
+/* a phone keyboard hides the lower half of the screen, so the box goes to the top of the profile, with room below to scroll */
+const lift_=()=>{const d=$('pf'),f=d.querySelector('.cm');if(!d.open||!f?.contains(document.activeElement))return;f.closest('.bd').style.paddingBottom='70dvh';d.scrollTop+=f.getBoundingClientRect().top-d.getBoundingClientRect().top-70};
+document.addEventListener('focusin',e=>{if(e.target.closest('#pf .cm')&&matchMedia('(pointer:coarse)').matches){lift_();setTimeout(lift_,350)}});
+window.visualViewport?.addEventListener('resize',lift_);
 const say=$('say'),stack=[];
 const place=()=>{for(const d of document.querySelectorAll('dialog')){const i=stack.indexOf(d);if(d.open&&i<0)stack.push(d);if(!d.open&&i>=0)stack.splice(i,1)}const top=stack.at(-1);if(top?.id=='cd')return;const x=top?.id=='pf'&&top.querySelector('.x');if(x){if(x.nextSibling!=say)x.after(say);return}const to=top||document.body;if(say.parentNode!=to)to.append(say)};
 /* an open pop-up blocks everything outside it, so the button moves into whichever one is on top */
 new MutationObserver(place).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['open']});
 say.addEventListener('click',()=>{const d=$('cd'),top=stack.at(-1),own=top?.id=='pf'&&top.querySelector('.cm textarea');
-if(own){own.closest('.cm').scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});own.focus({preventScroll:true});return}
+if(own){own.focus({preventScroll:true});lift_();return}
 const who=top?.id=='dc'?$('dn')?.textContent.trim():'';
 if(!d.querySelector('form'))d.innerHTML=`<h2 id="cdn" style="font-size:27px"></h2><p class="rl">Someone missing, something wrong, or a story worth keeping.</p>${box('General','Write your comment')}`;const f=d.querySelector('form'),t=f.querySelector('textarea');
 if(!t.value.trim())f.dataset.who=who||'General';$('cdn').textContent=f.dataset.who=='General'?'Leave a comment':`Comment on ${f.dataset.who}`;f.querySelector('p').textContent='';d.showModal();t.focus()});
