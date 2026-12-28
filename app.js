@@ -92,7 +92,13 @@ $('find').addEventListener('click',()=>setTimeout(()=>$('q').select(),0));
 
 /* comments: posted to a Google Form, which files them in Ted's spreadsheet */
 const FORM='https://docs.google.com/forms/d/e/1FAIpQLSc5F8RqE-mo6xADRNdXJkoqnXwM0_-7y_P7detEWDUOIpoXBw/formResponse';
-$('say').addEventListener('click',()=>{const d=$('cd');if(!d.querySelector('form'))d.innerHTML=`<h2 id="cdn" style="font-size:27px">Leave a comment</h2><p class="rl">Someone missing, something wrong, or a story worth keeping.</p>${box('General','Write your comment')}`;d.showModal();d.querySelector('textarea').focus()});
+const say=$('say'),stack=[];
+const place=()=>{for(const d of document.querySelectorAll('dialog')){const i=stack.indexOf(d);if(d.open&&i<0)stack.push(d);if(!d.open&&i>=0)stack.splice(i,1)}const top=stack.at(-1);if(top?.id=='cd')return;const to=top||document.body;if(say.parentNode!=to)to.append(say)};
+/* an open pop-up blocks everything outside it, so the button moves into whichever one is on top */
+new MutationObserver(place).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['open']});
+say.addEventListener('click',()=>{const d=$('cd'),top=stack.at(-1),who=top?.id=='pf'?$('pn')?.textContent.trim():top?.id=='dc'?$('dn')?.textContent.trim():'';
+if(!d.querySelector('form'))d.innerHTML=`<h2 id="cdn" style="font-size:27px"></h2><p class="rl">Someone missing, something wrong, or a story worth keeping.</p>${box('General','Write your comment')}`;const f=d.querySelector('form'),t=f.querySelector('textarea');
+if(!t.value.trim())f.dataset.who=who||'General';$('cdn').textContent=f.dataset.who=='General'?'Leave a comment':`Comment on ${f.dataset.who}`;f.querySelector('p').textContent='';d.showModal();t.focus()});
 document.addEventListener('keydown',e=>{if(e.key=='Enter'&&!e.shiftKey&&!e.isComposing&&e.target.closest('.cm')){e.preventDefault();e.target.closest('form').requestSubmit()}});
 document.addEventListener('input',e=>{const t=e.target;if(t.matches('.cm textarea')){t.style.height='auto';t.style.height=t.scrollHeight+'px';t.closest('form').querySelector('p').textContent=''}});
 document.addEventListener('submit',async e=>{const f=e.target.closest('.cm');if(!f)return;e.preventDefault();const t=f.querySelector('textarea'),n=f.querySelector('input'),s=f.querySelector('p'),b=f.querySelector('button'),v=t.value.trim();if(!v)return t.focus();if(b.disabled)return;
