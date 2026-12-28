@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<title>Chatfield family tree</title>
+<meta name="description" content="The Chatfield family tree, back to 1576.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css"></head><body>
+<button class="pill T" id="as" aria-haspopup="dialog"></button>
+<button class="pill T" id="say" aria-haspopup="dialog">Comment</button>
+<button class="pill T" id="find" aria-label="Search"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="8.5" cy="8.5" r="6"/><path d="M13 13l5 5"/></svg></button>
+<nav class="pill" id="nav" aria-label="Views"><a href="#tree">Tree</a><a href="#timeline">Timeline</a><a href="#places">Places</a><a href="#records">Records</a><a href="#story">Story</a></nav>
+<main>
+<section id="s-tree"><h1 style="position:absolute;clip-path:inset(50%)">Chatfield family tree</h1><div id="stage"><svg id="fan" role="group" aria-label="Fan chart of ancestors"></svg><div id="world" hidden></div></div><div id="up" hidden></div>
+<div class="pill" id="seg"><button data-v="fan">Ancestors</button><button data-v="fam">Descendants</button></div><div class="pill" id="zoom"><button data-z="i" aria-label="Zoom in">+</button><button data-z="o" aria-label="Zoom out">&minus;</button><button data-z="f">Fit</button></div><div class="pill" id="strip" hidden></div></section>
+<section class="page" id="s-timeline" hidden><h2>Timeline</h2><p class="sub" id="tls"></p><ol class="tl" id="tl"></ol></section>
+<section class="page" id="s-places" hidden><h2>Places</h2><p class="sub">Tap a dot or a name. Pictures show the place, not the family.</p><div class="mp"><svg class="map" id="m1" role="img" aria-label="Map of England and Wales"></svg><svg class="map" id="m2" role="img" aria-label="Map of Sussex and Surrey"></svg></div><div class="pls" id="pls"></div></section>
+<section class="page" id="s-records" hidden><h2>Records</h2><p class="sub">Typed copies of register, census and index entries. Tap one to read it.</p><div class="sheets" id="recs"></div></section>
+<section class="page" id="s-story" hidden><div class="story" id="stry"></div></section>
+</main>
+<dialog id="pf" aria-labelledby="pn"></dialog><dialog id="dc" aria-labelledby="dn"></dialog><dialog id="ch" aria-labelledby="cn"></dialog><dialog id="cd" aria-labelledby="cdn"></dialog><dialog id="sr" aria-label="Search"><input id="q" type="search" placeholder="Name, job, place or year"><div class="li" id="hits"></div></dialog>
+<script src="data.js"></script>
+<script src="app.js"></script></body></html>
