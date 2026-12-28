@@ -60,5 +60,10 @@ dialog{border:0;padding:0;color:var(--ink);background:var(--bg);max-width:none;m
 .st{background:none;border:0;border-radius:0;gap:8px clamp(14px,4.2vw,26px);margin:22px 0}.st div{background:none;padding:0;flex:0 1 auto}.st b{font-size:28px}
 .fm{gap:4px 8px}.fm button{border:0;background:none;padding:7px 8px;margin-left:-8px;border-radius:12px}.fm button:hover,.li button:hover{background:var(--wash)}.bd h3{margin:34px 0 10px}.x{box-shadow:none}
 .pl{border:0;border-radius:0;background:none}.pl img{border-radius:16px}.pl>div{padding:12px 0 0}
-dialog #say{right:66px;background:var(--card);backdrop-filter:none}#ch #say,#sr #say{right:12px}
+/* iPhones clip anything outside a dialog's edge, so the button always sits inside it */
+dialog #say{height:44px;background:var(--card);backdrop-filter:none;-webkit-backdrop-filter:none}#dc #say{right:66px}
+#pf #say{position:sticky;float:right;right:auto;top:12px;margin:12px 64px -56px 0;z-index:3}
+#pf .x,#pf #say{border:1px solid var(--line)}
+#ch #say,#sr #say{position:absolute;top:16px;right:16px;background:var(--wash)}
+#sr::before{content:"Search";display:block;font:400 27px/1.15 "Young Serif",Georgia,serif;margin:0 0 18px}
 #dc .x{position:fixed;float:none;top:12px;right:12px;margin:0}
