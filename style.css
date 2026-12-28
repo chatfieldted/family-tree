@@ -68,6 +68,12 @@ dialog #say{height:44px;background:var(--card);backdrop-filter:none;-webkit-back
 #sr::before{content:"Search";display:block;font:400 27px/1.15 "Young Serif",Georgia,serif;margin:0 0 18px}
 #dc .x{position:fixed;float:none;top:12px;right:12px;margin:0}
 @media(pointer:coarse){#cd{margin-top:max(64px,9dvh)}}
+#fan .p:focus:not(:focus-visible){outline:none}
+/* what to do with the person just tapped on the fan */
+#pick{position:fixed;z-index:7;left:0;top:0;display:grid;justify-items:center;gap:8px;pointer-events:none}
+#pick p{margin:0;padding:5px 14px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-weight:600;font-size:14px;max-width:calc(100vw - 24px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pick div{display:flex;gap:8px}#pick button{pointer-events:auto;min-height:48px;padding:0 20px;border:0;border-radius:99px;background:var(--m);color:var(--on);font-weight:600;box-shadow:0 5px 18px #2a18333d}
+@media(prefers-reduced-motion:no-preference){#pick button{animation:pop .24s cubic-bezier(.3,1.5,.5,1) backwards}#pick button+button{animation-delay:.05s}@keyframes pop{from{transform:scale(.6);opacity:0}}}
 /* couples */
 .pc.ms{border-radius:14px 14px 0 0}.pc.mate{height:36px;border-radius:0;border-top:0;padding:3px 9px;background:var(--card);z-index:0}.pc.mate.last{border-radius:0 0 14px 14px}.pc.mate .av{width:24px;height:24px;font-size:10.5px;margin:0 6px}.pc.mate b{font-size:13px;font-weight:500;-webkit-line-clamp:1}
 .pc.mate.beside{height:66px;border-radius:14px;border-top:1.5px solid var(--line);padding:6px 9px}.pc.mate.beside .av{width:36px;height:36px;font-size:15px;margin:0}.pc.mate.beside b{font-size:14.5px;font-weight:600;-webkit-line-clamp:2}
